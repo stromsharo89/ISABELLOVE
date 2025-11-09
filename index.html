@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una Carta Desde Mi Corazón</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow-y: scroll;
+    background: radial-gradient(circle at bottom, #0b0033, #000000);
+    font-family: 'Georgia', serif;
+    color: white;
+    text-align: center;
+    position: relative;
+  }
+
+  /* Estrellas */
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite ease-in-out;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+  }
+
+  /* Estrellas fugaces */
+  .shooting-star {
+    position: absolute;
+    width: 3px;
+    height: 100px;
+    background: linear-gradient(white, transparent);
+    opacity: 0.8;
+    animation: shoot 4s linear infinite;
+  }
+
+  @keyframes shoot {
+    0% { transform: translateX(0) translateY(0) rotate(45deg); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateX(500px) translateY(500px) rotate(45deg); opacity: 0; }
+  }
+
+  .content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 80px 20px;
+    line-height: 1.8;
+  }
+
+  h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    color: #ffd1dc;
+    text-shadow: 0 0 10px #ff66cc;
+  }
+
+  p {
+    font-size: 1.2em;
+  }
+
+  .controls {
+    margin-top: 30px;
+  }
+
+  button {
+    background: #ff66cc;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 12px 25px;
+    margin: 10px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background 0.3s;
+  }
+
+  button:hover {
+    background: #ff99dd;
+  }
+
+  /* Ventana flotante */
+  #videoModal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+
+  #videoModal video {
+    width: 80%;
+    border: 3px solid white;
+    border-radius: 15px;
+  }
+
+  #closeBtn {
+    position: absolute;
+    top: 30px;
+    right: 50px;
+    background: red;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<!-- Estrellas -->
+<script>
+  for (let i = 0; i < 100; i++) {
+    let star = document.createElement('div');
+    star.classList.add('star');
+    star.style.width = star.style.height = Math.random() * 3 + 'px';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.animationDelay = Math.random() * 5 + 's';
+    document.body.appendChild(star);
+  }
+
+  for (let i = 0; i < 10; i++) {
+    let shootingStar = document.createElement('div');
+    shootingStar.classList.add('shooting-star');
+    shootingStar.style.top = Math.random() * 80 + '%';
+    shootingStar.style.left = Math.random() * 80 + '%';
+    shootingStar.style.animationDelay = Math.random() * 6 + 's';
+    document.body.appendChild(shootingStar);
+  }
+</script>
+
+<div class="content">
+  <h1>Para Ti, Mi Amor 🌌</h1>
+
+  <p>Desde que llegaste a mi vida, todo cambió. No fue un simple día más, fue el inicio de algo que nunca imaginé: una historia escrita con risas, miradas y sueños compartidos. No sé si fue tu sonrisa o la manera en que haces que todo tenga sentido, pero desde ese instante, supe que quería quedarme contigo.</p>
+
+  <p>He pensado en cómo decirte esto, y la verdad es que no hay palabras perfectas, solo sentimientos reales. Me haces feliz de una forma tan natural que ni siquiera necesito entenderlo. Eres la razón por la que sonrío sin motivo, la calma cuando todo va mal y la inspiración cuando quiero ser mejor.</p>
+
+  <p>Por eso hoy, con cada estrella brillando allá arriba, quiero pedirte algo especial... algo que sale desde lo más profundo de mi corazón:</p>
+
+  <h2>¿Quieres ser mi novia? 💖</h2>
+
+  <p>Quiero que caminemos juntos, que aprendamos el uno del otro, que compartamos momentos simples y también los grandes. No prometo que todo será perfecto, pero sí prometo estar ahí, tomar tu mano y no soltarla por nada.</p>
+
+  <p>Y si me dices que sí... si aceptas ser mi novia, quiero que sepas que mi amor no se quedará quieto, que crecerá cada día contigo. Que llegará un momento, como este, en el que ya no querré solo verte sonreír... sino hacerte feliz para siempre.</p>
+
+  <p>Porque mi corazón no solo quiere un “sí” hoy... quiere un “sí” para toda la vida. Un “sí” a construir una familia, a soñar juntos, a apoyarnos cuando todo sea difícil y celebrar cuando todo vaya bien.</p>
+
+  <p>Así que, mi amor, después de todo lo que hemos vivido, después de cada mirada, cada palabra, cada abrazo que nos une... quiero hacerte una segunda pregunta, la más importante de todas:</p>
+
+  <h2>¿Quieres ser mi esposa? 💍❤️</h2>
+
+  <p>Si dices que sí, prometo cuidar de ti, respetarte, apoyarte y amarte incluso cuando las estrellas dejen de brillar. Serás mi vida, mi hogar, mi eternidad.</p>
+
+  <div class="controls">
+    <audio id="miAudio" src="cuco.mp3"></audio>
+    <button onclick="playAudio()">▶️ Reproducir</button>
+    <button onclick="pauseAudio()">⏸️ Pausar</button>
+    <button onclick="abrirVideo()">🎬 Ver Video</button>
+  </div>
+</div>
+
+<!-- Modal del video -->
+<div id="videoModal">
+  <button id="closeBtn" onclick="cerrarVideo()">Cerrar ✖</button>
+  <video id="miVideo" src="Video Oficial Perro Chacarron.mp4" controls></video>
+</div>
+
+<script>
+  const audio = document.getElementById('miAudio');
+  const modal = document.getElementById('videoModal');
+  const video = document.getElementById('miVideo');
+
+  function playAudio() {
+    audio.play();
+  }
+  function pauseAudio() {
+    audio.pause();
+  }
+
+  function abrirVideo() {
+    modal.style.display = 'flex';
+    video.play();
+  }
+
+  function cerrarVideo() {
+    modal.style.display = 'none';
+    video.pause();
+  }
+</script>
+
+</body>
+</html>
